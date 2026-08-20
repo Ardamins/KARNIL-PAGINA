@@ -1,0 +1,238 @@
+/* =====================================================================
+   ESTILOS GLOBALES - KARNIL COLLECTION SAC
+   Diseño limpio, funcional y responsive
+   ===================================================================== */
+
+:root {
+  --verde-corporativo: #86ba41;
+  --verde-oscuro: #6a9a33;
+  --verde-claro: #e8f5d8;
+  --blanco: #ffffff;
+  --gris-claro: #f4f4f4;
+  --gris-medio: #999999;
+  --gris-oscuro: #333333;
+  --negro: #111111;
+  --max-width: 1280px;
+  --radio: 4px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: auto;
+}
+
+body {
+  font-family: 'Segoe UI', Arial, Helvetica, sans-serif;
+  color: var(--gris-oscuro);
+  background-color: var(--blanco);
+  line-height: 1.5;
+  overflow-x: hidden;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+ul {
+  list-style: none;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* ============================================================ */
+/* BOTONES */
+/* ============================================================ */
+.btn {
+  display: inline-block;
+  background-color: var(--verde-corporativo);
+  color: var(--blanco);
+  border: none;
+  padding: 12px 28px;
+  border-radius: var(--radio);
+  font-weight: 600;
+  font-size: 15px;
+  transition: all 0.3s ease;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.btn:hover {
+  background-color: var(--verde-oscuro);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(134, 186, 65, 0.3);
+}
+
+.btn-outline {
+  background-color: transparent;
+  color: var(--verde-corporativo);
+  border: 2px solid var(--verde-corporativo);
+}
+
+.btn-outline:hover {
+  background-color: var(--verde-claro);
+  transform: translateY(-2px);
+}
+
+/* ============================================================ */
+/* SECCIONES */
+/* ============================================================ */
+.section {
+  padding: 60px 0;
+}
+
+.section-alt {
+  background-color: var(--gris-claro);
+}
+
+.section-title {
+  font-size: 32px;
+  color: var(--negro);
+  font-weight: 700;
+  text-align: center;
+}
+
+.section-title span {
+  color: var(--verde-corporativo);
+}
+
+.section-subtitle {
+  text-align: center;
+  color: var(--gris-medio);
+  font-size: 16px;
+  margin-top: 8px;
+  margin-bottom: 40px;
+}
+
+/* ============================================================ */
+/* FORMULARIOS */
+/* ============================================================ */
+.form-group {
+  margin-bottom: 18px;
+}
+
+.form-group label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 6px;
+  font-size: 14px;
+}
+
+.form-control {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid #ccc;
+  border-radius: var(--radio);
+  font-size: 15px;
+  transition: border-color 0.3s ease;
+}
+
+.form-control:focus {
+  outline: 2px solid var(--verde-corporativo);
+  border-color: var(--verde-corporativo);
+}
+
+.form-control.error {
+  border-color: #c0392b;
+}
+
+.error-text {
+  color: #c0392b;
+  font-size: 13px;
+  margin-top: 4px;
+}
+
+.success-box {
+  background-color: var(--verde-claro);
+  border: 1px solid var(--verde-corporativo);
+  color: var(--verde-oscuro);
+  padding: 16px;
+  border-radius: var(--radio);
+  margin-bottom: 20px;
+}
+
+/* ============================================================ */
+/* RESPONSIVE */
+/* ============================================================ */
+@media (max-width: 900px) {
+  .section {
+    padding: 40px 0;
+  }
+
+  .section-title {
+    font-size: 28px;
+  }
+
+  .section-subtitle {
+    font-size: 15px;
+    margin-bottom: 30px;
+  }
+
+  .container {
+    padding: 0 16px;
+  }
+}
+
+@media (max-width: 600px) {
+  .section {
+    padding: 30px 0;
+  }
+
+  .section-title {
+    font-size: 24px;
+  }
+
+  .section-subtitle {
+    font-size: 14px;
+    margin-bottom: 25px;
+  }
+
+  .container {
+    padding: 0 12px;
+  }
+
+  .btn {
+    padding: 10px 20px;
+    font-size: 14px;
+  }
+
+  .form-control {
+    padding: 10px 12px;
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 360px) {
+  .section-title {
+    font-size: 20px;
+  }
+
+  .section-subtitle {
+    font-size: 13px;
+  }
+
+  .btn {
+    padding: 8px 16px;
+    font-size: 13px;
+  }
+}

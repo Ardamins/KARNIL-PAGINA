@@ -1,0 +1,93 @@
+<!-- Sección Hero / Introducción con imagen -->
+<section class="section">
+  <div class="container">
+    <h1 class="section-title">Quiénes <span>Somos</span></h1>
+    <p class="section-subtitle">Especialistas con años de experiencia en el rubro</p>
+
+    <div class="nosotros-hero">
+      <div class="nosotros-texto">
+        <h2 class="empresa-nombre">Karnil Collection SAC</h2>
+        <p class="parrafo">
+          Somos una empresa textil innovadora, enfocada en satisfacer a nuestros clientes con diseños exclusivos de alta calidad que permiten elevar la imagen profesional de su empresa. Todo ello respaldado por una cultura de excelencia operativa, prontitud de respuesta, así como un alto nivel de atención a nuestros clientes por medio de personal capacitado. Así mismo, promovemos un accionar con responsabilidad social y ambiental.
+        </p>
+      </div>
+      <div class="nosotros-imagen">
+        <img [src]="imagenEmpresa" alt="Karnil Collection - Empresa textil" loading="lazy">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Sección Ofrecemos -->
+<section class="section section-alt">
+  <div class="container">
+    <h2 class="section-title">Te <span>Ofrecemos</span></h2>
+    <div class="ofrecemos-grid">
+      @for (item of ofrecemos; track item) {
+        <div class="ofrecemos-card">
+          <span class="ofrecemos-icon">✓</span>
+          <p>{{ item }}</p>
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- Sección Misión y Visión -->
+<section class="section">
+  <div class="container mision-vision">
+    <div class="mv-card">
+      <h2>Nuestra Misión</h2>
+      <p>
+        Brindar soluciones textiles publicitarias de alta calidad que fortalezcan
+        la identidad de marca de nuestros clientes, con procesos responsables y
+        atención cercana.
+      </p>
+    </div>
+
+    <div class="mv-card">
+      <h2>Nuestra Visión</h2>
+      <p>
+        Ser reconocidos como la empresa líder en artículos textiles publicitarios
+        del país, destacando por innovación, calidad y compromiso con nuestros
+        clientes.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- Sección Lo que nos caracteriza (Valores) -->
+<section class="section section-alt">
+  <div class="container">
+    <h2 class="section-title">Lo que nos <span>Caracteriza</span></h2>
+    <div class="valores-grid">
+      @for (valor of valores; track valor.titulo) {
+        <div class="valor-card">
+          <h3>{{ valor.titulo }}</h3>
+          <p>{{ valor.descripcion }}</p>
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- Sección Contacto con banner de fondo - 940x247 -->
+<section class="section-contacto-banner" [style.background-image]="'url(' + bannerContacto + ')'">
+  <div class="contacto-banner-overlay">
+    <div class="container">
+      <div class="contacto-banner-content">
+        <h2>¿Necesita más Información?</h2>
+        <p>
+          Comuníquese con nosotros a nuestros números telefónicos o por correo electrónico.
+        </p>
+        <p class="horario-atencion">
+          Atendemos de lunes a viernes de 9am a 6pm y Sábados de 9am a 1pm.
+        </p>
+        <div class="contacto-buttons">
+          <a href="tel:+51997900022" class="btn btn-banner">Llamar ahora</a>
+          <a href="mailto:ventas@karnilcorp.com" class="btn btn-banner-outline">Enviar correo</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

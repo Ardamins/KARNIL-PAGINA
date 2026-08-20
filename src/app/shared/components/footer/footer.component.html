@@ -1,0 +1,50 @@
+<footer class="footer">
+  <div class="container footer-inner">
+    <div class="footer-col">
+      <h3>Karnil Collection SAC</h3>
+      <p>Líderes en artículos textiles publicitarios y productos para la imagen corporativa de su empresa.</p>
+    </div>
+
+    <div class="footer-col">
+      <h4>Navegación</h4>
+      <ul>
+        <li><a routerLink="/">Inicio</a></li>
+        <li><a routerLink="/nosotros">Nosotros</a></li>
+        <li><a routerLink="/productos">Portafolio de Productos</a></li>
+        <li><a routerLink="/contacto">Contáctenos</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Contacto</h4>
+      <ul>
+        <li>{{ telefono1 }} / {{ telefono2 }}</li>
+        <li>{{ correo }}</li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Redes sociales</h4>
+      <div class="footer-redes">
+        <a [href]="facebookUrl" target="_blank" rel="noopener" aria-label="Facebook">Facebook</a>
+        <a [href]="instagramUrl" target="_blank" rel="noopener" aria-label="Instagram">Instagram</a>
+        <a [href]="youtubeUrl" target="_blank" rel="noopener" aria-label="YouTube">YouTube</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p>&copy; {{ anioActual }} Karnil Collection SAC. Todos los derechos reservados.</p>
+    <p class="footer-creditos">
+      Diseñado y desarrollado por 
+      <a href="https://kiert.pe" target="_blank" rel="noopener" class="link-kiert">
+        Kiert
+        <svg class="icono-kiert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+          <polyline points="15 3 21 3 21 9"/>
+          <line x1="10" y1="14" x2="21" y2="3"/>
+        </svg>
+      </a>
+    </p>
+  </div>
+</footer>

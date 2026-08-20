@@ -1,0 +1,532 @@
+/* ============================================================ */
+/* TOPBAR - BARRA SUPERIOR */
+/* ============================================================ */
+.topbar {
+  background-color: var(--verde-oscuro);
+  color: var(--blanco);
+  font-size: 13px;
+  padding: 6px 0;
+}
+
+.topbar-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.topbar-contacto {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.contacto-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.icono-header {
+  width: 14px;
+  height: 14px;
+  color: var(--blanco);
+  flex-shrink: 0;
+}
+
+.contacto-texto {
+  font-size: 13px;
+}
+
+.topbar-redes {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.redes-label {
+  font-size: 13px;
+  opacity: 0.8;
+}
+
+.redes-links {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.redes-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  transition: all 0.3s ease;
+  text-decoration: none;
+  color: var(--blanco);
+}
+
+.redes-link:hover {
+  background-color: var(--blanco);
+  color: var(--verde-oscuro);
+  border-color: var(--blanco);
+  transform: translateY(-2px);
+}
+
+.icono-redes {
+  width: 14px;
+  height: 14px;
+  fill: currentColor;
+}
+
+/* ============================================================ */
+/* HEADER PRINCIPAL */
+/* ============================================================ */
+.header-main {
+  background-color: var(--blanco);
+  border-bottom: 1px solid #e5e5e5;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 0;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+.logo-imagen {
+  height: 55px;
+  width: auto;
+  max-width: 180px;
+  display: block;
+  object-fit: contain;
+  transition: all 0.3s ease;
+}
+
+.logo-imagen:hover {
+  transform: scale(1.02);
+}
+
+/* ============================================================ */
+/* NAVEGACIÓN */
+/* ============================================================ */
+.nav-menu ul {
+  display: flex;
+  gap: 32px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nav-menu a {
+  font-weight: 600;
+  font-size: 15px;
+  color: var(--gris-oscuro);
+  padding: 6px 0;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.nav-menu a::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background-color: var(--verde-corporativo);
+  transition: width 0.3s ease;
+}
+
+.nav-menu a:hover {
+  color: var(--verde-corporativo);
+}
+
+.nav-menu a:hover::after {
+  width: 100%;
+}
+
+.nav-menu a.activo {
+  color: var(--verde-corporativo);
+}
+
+.nav-menu a.activo::after {
+  width: 100%;
+}
+
+/* ============================================================ */
+/* BOTÓN HAMBURGUESA */
+/* ============================================================ */
+.btn-hamburguesa {
+  display: none;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 28px;
+  height: 20px;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  z-index: 10;
+}
+
+.btn-hamburguesa span {
+  display: block;
+  height: 3px;
+  width: 100%;
+  background-color: var(--negro);
+  border-radius: 2px;
+  transition: all 0.3s ease;
+}
+
+.btn-hamburguesa:hover span {
+  background-color: var(--verde-corporativo);
+}
+
+/* ============================================================ */
+/* RESPONSIVE - OPTIMIZADO PARA TODOS LOS DISPOSITIVOS */
+/* ============================================================ */
+
+/* Tablets grandes y pantallas medianas */
+@media (max-width: 1024px) {
+  .nav-menu ul {
+    gap: 24px;
+  }
+  
+  .nav-menu a {
+    font-size: 14px;
+  }
+}
+
+/* Tablets */
+@media (max-width: 900px) {
+  .btn-hamburguesa {
+    display: flex;
+  }
+
+  .nav-menu {
+    display: none;
+    width: 100%;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background-color: var(--blanco);
+    border-top: 1px solid #e5e5e5;
+    border-bottom: 1px solid #e5e5e5;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+    padding: 8px 0;
+  }
+
+  .nav-menu.abierto {
+    display: block;
+    animation: slideDown 0.3s ease;
+  }
+
+  @keyframes slideDown {
+    from {
+      opacity: 0;
+      transform: translateY(-10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .nav-menu ul {
+    flex-direction: column;
+    gap: 0;
+    padding: 0;
+  }
+
+  .nav-menu li {
+    border-bottom: 1px solid #f0f0f0;
+  }
+
+  .nav-menu li:last-child {
+    border-bottom: none;
+  }
+
+  .nav-menu a {
+    display: block;
+    padding: 14px 20px;
+    font-size: 15px;
+  }
+
+  .nav-menu a::after {
+    display: none;
+  }
+
+  .nav-menu a.activo {
+    background-color: var(--verde-claro);
+    color: var(--verde-corporativo);
+  }
+
+  .nav-menu a:hover {
+    background-color: #f8f9fa;
+  }
+
+  .topbar-inner {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 6px;
+  }
+
+  .topbar-contacto {
+    justify-content: center;
+  }
+
+  .topbar-redes {
+    justify-content: center;
+  }
+
+  .logo-imagen {
+    height: 45px;
+    max-width: 150px;
+  }
+
+  .header-inner {
+    padding: 10px 0;
+  }
+
+  .redes-link {
+    width: 26px;
+    height: 26px;
+  }
+
+  .icono-redes {
+    width: 13px;
+    height: 13px;
+  }
+
+  .icono-header {
+    width: 13px;
+    height: 13px;
+  }
+
+  .contacto-texto {
+    font-size: 12px;
+  }
+}
+
+/* Móviles grandes */
+@media (max-width: 768px) {
+  .topbar {
+    padding: 4px 0;
+  }
+
+  .topbar-contacto {
+    gap: 10px;
+  }
+
+  .contacto-item {
+    font-size: 12px;
+    gap: 4px;
+  }
+
+  .icono-header {
+    width: 12px;
+    height: 12px;
+  }
+
+  .contacto-texto {
+    font-size: 12px;
+  }
+
+  .redes-label {
+    font-size: 12px;
+  }
+
+  .redes-link {
+    width: 24px;
+    height: 24px;
+  }
+
+  .icono-redes {
+    width: 12px;
+    height: 12px;
+  }
+
+  .logo-imagen {
+    height: 40px;
+    max-width: 130px;
+  }
+
+  .header-inner {
+    padding: 8px 0;
+  }
+
+  .nav-menu a {
+    padding: 12px 18px;
+    font-size: 14px;
+  }
+}
+
+/* Móviles medianos */
+@media (max-width: 600px) {
+  .topbar-contacto {
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .contacto-item {
+    font-size: 11px;
+  }
+
+  .contacto-texto {
+    font-size: 11px;
+  }
+
+  .icono-header {
+    width: 11px;
+    height: 11px;
+  }
+
+  .topbar-redes {
+    gap: 6px;
+  }
+
+  .redes-label {
+    font-size: 11px;
+  }
+
+  .redes-link {
+    width: 22px;
+    height: 22px;
+  }
+
+  .icono-redes {
+    width: 11px;
+    height: 11px;
+  }
+
+  .logo-imagen {
+    height: 35px;
+    max-width: 110px;
+  }
+
+  .header-inner {
+    padding: 6px 0;
+  }
+
+  .btn-hamburguesa {
+    width: 24px;
+    height: 18px;
+  }
+
+  .btn-hamburguesa span {
+    height: 2.5px;
+  }
+
+  .nav-menu a {
+    padding: 10px 16px;
+    font-size: 13px;
+  }
+}
+
+/* Móviles pequeños */
+@media (max-width: 400px) {
+  .topbar {
+    padding: 3px 0;
+  }
+
+  .topbar-contacto {
+    gap: 6px;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .contacto-item {
+    font-size: 10px;
+  }
+
+  .contacto-texto {
+    font-size: 10px;
+  }
+
+  .icono-header {
+    width: 10px;
+    height: 10px;
+  }
+
+  .redes-label {
+    font-size: 10px;
+  }
+
+  .redes-link {
+    width: 20px;
+    height: 20px;
+  }
+
+  .icono-redes {
+    width: 10px;
+    height: 10px;
+  }
+
+  .logo-imagen {
+    height: 30px;
+    max-width: 90px;
+  }
+
+  .header-inner {
+    padding: 5px 0;
+  }
+
+  .btn-hamburguesa {
+    width: 22px;
+    height: 16px;
+  }
+
+  .btn-hamburguesa span {
+    height: 2px;
+  }
+
+  .nav-menu a {
+    padding: 8px 14px;
+    font-size: 12px;
+  }
+
+  .topbar-redes {
+    flex-wrap: wrap;
+  }
+}
+
+/* Móviles muy pequeños */
+@media (max-width: 340px) {
+  .logo-imagen {
+    height: 25px;
+    max-width: 70px;
+  }
+
+  .contacto-item {
+    font-size: 9px;
+  }
+
+  .contacto-texto {
+    font-size: 9px;
+  }
+
+  .nav-menu a {
+    padding: 6px 12px;
+    font-size: 11px;
+  }
+}

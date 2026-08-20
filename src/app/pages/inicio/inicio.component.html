@@ -1,0 +1,127 @@
+<!-- BANNER GRANDE HERO -->
+<section class="banner-hero">
+  <div class="banner-hero-container">
+    <div class="banner-hero-slides">
+      @for (slide of slides; track slide.imagen; let i = $index) {
+        <div 
+          class="banner-slide"
+          [class.activo]="i === slideActual"
+          [class.salida]="i === slideActual && transicionActiva">
+          <img 
+            [src]="slide.imagen" 
+            [alt]="slide.alt" 
+            loading="eager">
+        </div>
+      }
+    </div>
+
+    <!-- Botones de navegación -->
+    <button 
+      type="button" 
+      class="banner-btn banner-btn-izq" 
+      (click)="anterior()" 
+      aria-label="Anterior">
+      ‹
+    </button>
+    <button 
+      type="button" 
+      class="banner-btn banner-btn-der" 
+      (click)="siguiente()" 
+      aria-label="Siguiente">
+      ›
+    </button>
+
+    <!-- Indicadores (puntos) -->
+    <div class="banner-indicadores">
+      @for (slide of slides; track slide.imagen; let i = $index) {
+        <button
+          type="button"
+          class="indicador"
+          [class.activo]="i === slideActual"
+          (click)="irASlide(i)"
+          [attr.aria-label]="'Ir a la imagen ' + (i + 1)">
+        </button>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- BANNER DE ESTADÍSTICAS -->
+<section class="banner-stats">
+  <div class="container">
+    <div class="banner-stats-content">
+      <div class="banner-stats-texto">
+        <h2>Calidad y <span>Experiencia</span></h2>
+        <p>
+          Más de 10 años en el mercado textil peruano, ofreciendo productos 
+          de alta calidad que fortalecen la imagen de su empresa.
+        </p>
+        <div class="banner-stats-grid">
+          <div class="stat">
+            <span class="stat-numero">10+</span>
+            <span class="stat-label">Años de experiencia</span>
+          </div>
+          <div class="stat">
+            <span class="stat-numero">500+</span>
+            <span class="stat-label">Clientes satisfechos</span>
+          </div>
+          <div class="stat">
+            <span class="stat-numero">100%</span>
+            <span class="stat-label">Calidad garantizada</span>
+          </div>
+        </div>
+        <a routerLink="/nosotros" class="btn">Conócenos</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NUESTROS PRODUCTOS -->
+<section class="section">
+  <div class="container">
+    <h2 class="section-title">Nuestros <span>Productos</span></h2>
+    <p class="section-subtitle">Suministramos productos para la imagen de su empresa</p>
+
+    <div class="productos-grid">
+      @for (producto of productos; track producto.nombre) {
+        <a routerLink="/productos" class="producto-card">
+          <div class="producto-imagen">
+            <img [src]="producto.imagen" [alt]="producto.alt" loading="lazy">
+          </div>
+        </a>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- LLAMADO A LA ACCION -->
+<section class="section cta">
+  <div class="container cta-inner">
+    <div>
+      <h2>¿Necesita textiles publicitarios para su empresa?</h2>
+      <p>Contáctenos y reciba una cotización personalizada.</p>
+    </div>
+    <a routerLink="/contacto" class="btn">Contáctenos</a>
+  </div>
+</section>
+
+<!-- BANNER DE FABRICACIÓN DE UNIFORMES - AL FINAL -->
+<section class="banner-uniformes-final" [style.background-image]="'url(' + bannerUniformesUrl + ')'">
+  <div class="banner-uniformes-overlay">
+    <div class="container">
+      <div class="banner-uniformes-content">
+        <div class="banner-uniformes-texto">
+          <h2>Fabricación de <span>Uniformes</span></h2>
+          <p>
+            Confeccionamos uniformes corporativos, escolares, deportivos y de 
+            trabajo con la más alta calidad y los mejores acabados.
+          </p>
+          <a routerLink="/contacto" class="btn">Solicita tu cotización</a>
+        </div>
+        <div class="banner-uniformes-logo">
+          <img [src]="logoUrl" alt="Karnil Collection Logo" loading="lazy">
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

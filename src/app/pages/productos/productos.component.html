@@ -1,0 +1,76 @@
+<section class="section">
+  <div class="container">
+    <h1 class="section-title">Portafolio de <span>Productos</span></h1>
+    <p class="section-subtitle">Suministramos productos para la imagen de su empresa</p>
+
+    <div class="productos-layout">
+
+      <!-- MENU DE CATEGORIAS CON DROPDOWN EN MÓVIL -->
+      <div class="categorias-wrapper">
+        <!-- Botón toggle para móvil -->
+        <button 
+          class="categorias-toggle" 
+          (click)="toggleMenu()" 
+          [class.activo]="menuAbierto"
+          aria-expanded="menuAbierto">
+          <span class="toggle-label">{{ categoriaActiva?.nombre || 'Categorías' }}</span>
+          <span class="toggle-icon" [class.rotado]="menuAbierto">▼</span>
+        </button>
+
+        <!-- Menú de categorías -->
+        <aside class="categorias-menu" [class.abierto]="menuAbierto" aria-label="Categorías de productos">
+          <ul>
+            @for (cat of categorias; track cat.id) {
+              <li>
+                <button
+                  type="button"
+                  [class.activo]="categoriaActiva?.id === cat.id"
+                  (click)="seleccionarCategoria(cat)">
+                  {{ cat.nombre }}
+                </button>
+              </li>
+            }
+          </ul>
+        </aside>
+      </div>
+
+      <!-- CONTENIDO DE LA CATEGORIA SELECCIONADA -->
+      <div class="categoria-contenido">
+        @if (categoriaActiva) {
+          <h2>{{ categoriaActiva.nombre | uppercase }}</h2>
+          <p class="categoria-descripcion">{{ categoriaActiva.descripcion }}</p>
+        }
+
+        <div class="galeria-grid">
+          @for (imagen of imagenesMostrar; track imagen.id) {
+            <div class="producto-card" (click)="abrirModal(imagen.urlImagen, imagen.textoAlt)">
+              <div class="producto-imagen-container">
+                <img
+                  [src]="imagen.urlImagen"
+                  [alt]="imagen.textoAlt || 'Producto Karnil Collection'"
+                  loading="lazy"
+                  (error)="onImageError($event)">
+                <div class="producto-overlay">
+                  <span class="overlay-texto">Ver ampliado</span>
+                  <span class="overlay-linea"></span>
+                </div>
+              </div>
+            </div>
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MODAL PARA VER IMAGEN AMPLIADA -->
+@if (modalAbierto) {
+  <div class="modal-overlay" (click)="cerrarModal()">
+    <div class="modal-content" (click)="$event.stopPropagation()">
+      <button class="modal-cerrar" (click)="cerrarModal()">✕</button>
+      <div class="modal-imagen-container">
+        <img [src]="imagenModal" [alt]="nombreModal" class="modal-imagen">
+      </div>
+    </div>
+  </div>
+}
